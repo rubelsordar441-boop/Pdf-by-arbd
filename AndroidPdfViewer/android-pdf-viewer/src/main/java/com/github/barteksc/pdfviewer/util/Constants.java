@@ -38,6 +38,9 @@ public class Constants {
         public static int CACHE_SIZE = 120;
 
         public static int THUMBNAILS_CACHE_SIZE = 8;
+
+        /** Viewport snapshots kept at once: one previous per page, this many overall */
+        public static int SNAPSHOTS_CACHE_SIZE = 8;
     }
 
     public static class Pinch {
@@ -45,6 +48,9 @@ public class Constants {
         public static float MAXIMUM_ZOOM = 100;
 
         public static float MINIMUM_ZOOM = 0.5f;
+
+        /** Zoom ratio change during a pinch gesture that triggers a re-render of visible parts */
+        public static float RENDER_DURING_SCALE_STEP = 1.25f;
 
     }
 

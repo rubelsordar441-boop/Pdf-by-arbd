@@ -1,43 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="mj_app_name" translatable="false">MJ PDF</string>
     <string name="what_is_new">
         * 新增对阿拉伯语、中文、土耳其语、德语、西班牙语、葡萄牙语、印地语、俄语的支持。\n\n
@@ -58,10 +19,6 @@
     <string name="save_to_download_failed">无法将文档保存至“下载”文件夹。</string>
     <string name="action_about">关于</string>
     <string name="intro">重放简介</string>
-    <string name="email">电子邮件（创建人）</string>
-    <string name="description_open">完全自由且无任何限制。\n您可以自由地阅读、编辑、分享和重新发布此应用及其源代码。</string>
-    <string name="title_open">这是属于你的</string>
-    <string name="description_intro">一个快速、简洁且功能强大的 PDF 阅读器</string>
     <string name="myLicense">许可证</string>
     <string name="privacy">隐私政策</string>
 
@@ -69,8 +26,6 @@
     <string name="done">完成</string>
     <string name="results">搜索结果</string>
     <string name="ok">确认</string>
-    <string name="title_permission">存储权限</string>
-    <string name="description_permission">此应用会请求存储权限以便能够读取／写入文档。</string>
 
     <string name="libs">开放源代码库</string>
     <string name="code">源代码</string>
@@ -115,7 +70,6 @@
     <string name="gitlab" translatable="false">Gitlab</string>
     <string name="exit_fullscreen_title">如何退出全屏</string>
     <string name="exit_fullscreen_positive">不再显示</string>
-    <string name="about_app">MJ PDF 是由 Mudlej 制作的一款快速、简洁、功能强大且完全免费的 PDF 阅读器。</string>
     <string name="permission_denied">没有权限</string>
     <string name="error_load_file_name">无法获取文件名</string>
     <string name="cannot_load_page">"无法加载页面 "</string>
@@ -138,7 +92,6 @@
     <string name="additional_options">更多</string>
     <string name="search">搜索</string>
     <string name="search_results">搜索结果</string>
-    <string name="copied_to_clipboard">文字已复制到剪贴板</string>
     <string name="copy_all">全部复制</string>
     <string name="increase_text_size">放大字体</string>
     <string name="decrease_text_size">缩小字体</string>
@@ -148,13 +101,9 @@
     <string name="this_is_experimental_message">此功能仍在开发中，不稳定且存在问题。</string>
     <string name="go_back">返回</string>
     <string name="selectable_text">可选择的页面文字</string>
-    <string name="show_copy_dialog_summary">长按时显示包含页面已提取文字的弹出窗口。</string>
-    <string name="show_copy_dialog_title">显示复制文字对话框</string>
     <string name="copy_page_text">复制页面文字</string>
     <string name="turn_page_by_volume_buttons_title">使用音量键翻页</string>
     <string name="turn_page_by_volume_buttons_summary">使用实体音量键前往下一页或上一页</string>
-    <string name="dont_pop_up">不要弹出！</string>
-    <string name="text_mode">文字模式</string>
     <string name="go_to_page">前往页面</string>
     <string name="no_input">无输入！</string>
     <string name="go_to">前往</string>
@@ -189,21 +138,14 @@
     <string name="page_out_of_bound">PDF 文档中不存在第 #%d 页。</string>
     <string name="press_back_again">再按一次返回以退出</string>
     <string name="dracula_theme">Dracula 主题</string>
-    <string name="non_clickable_pdf_icon">不可点击的 PDF 图标</string>
-    <string name="recently_opened">最近打开的文档</string>
     <string name="delete">删除</string>
     <string name="delete_dialog_title">您确定吗？</string>
     <string name="delete_dialog_message">删除保存的记录将使应用忘记所有关于该 PDF 文档的信息。</string>
     <string name="list_mode">列表模式</string>
-    <string name="filter_list_dialog_title">筛选文档</string>
     <string name="status">状态</string>
-    <string name="favorite">最爱</string>
     <string name="favorite_icon">最爱图标</string>
     <string name="last_opened_key">上次打开：</string>
     <string name="pdf_cover_image">PDF 封面图片</string>
-    <string name="all_files">所有文档</string>
-    <string name="about_record">关于记录</string>
-    <string name="record_percentage_template">（%d%%）</string>
     <string name="pages">页面</string>
     <string name="exit">退出</string>
     <string name="rotate">旋转</string>

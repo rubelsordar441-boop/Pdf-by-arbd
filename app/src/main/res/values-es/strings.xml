@@ -1,43 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="what_is_new">
         * Añadido soporte para árabe, chino, turco, alemán, español, portugués, hindi, ruso.\n\n
         * Mejoras en la búsqueda: botón de regreso a resultados; mejor resaltado.\n\n
@@ -57,10 +18,6 @@
     <string name="save_to_download_failed">No se pudo guardar el archivo en la carpeta de descargas.</string>
     <string name="action_about">Acerca de</string>
     <string name="intro">Reproducir intro nuevamente</string>
-    <string name="email">Correo electrónico (AUTOR)</string>
-    <string name="description_open">Libre de costes y sin restricciones.\nPuedes leer, editar, compartir y redistribuir la aplicación y su código fuente.</string>
-    <string name="title_open">ES TUYO</string>
-    <string name="description_intro">Un lector de PDF rápido, sencillo y potente</string>
     <string name="myLicense">Licencia</string>
     <string name="privacy">Política de Privacidad</string>
 
@@ -68,8 +25,6 @@
     <string name="done">HECHO</string>
     <string name="results">RESULTADOS DE BÚSQUEDA</string>
     <string name="ok">OK</string>
-    <string name="title_permission">Permisos de almacenamiento</string>
-    <string name="description_permission">La aplicación solicitará permiso de almacenamiento para poder leer/escribir documentos.</string>
     <string name="libs">Bibliotecas de código abierto</string>
     <string name="code">Código fuente</string>
     <string name="share">Compartir</string>
@@ -111,7 +66,6 @@
 
     <string name="exit_fullscreen_title">Para Salir de Pantalla Completa</string>
     <string name="exit_fullscreen_positive">No mostrar de nuevo</string>
-    <string name="about_app">MJ PDF es un visor de PDF rápido, minimalista, potente y totalmente gratuito creado por Mudlej.</string>
     <string name="permission_denied">Permiso denegado</string>
     <string name="error_load_file_name">No se pudo recuperar el nombre del archivo</string>
     <string name="cannot_load_page">"No se puede cargar la página "</string>
@@ -133,7 +87,6 @@
     <string name="additional_options">Más</string>
     <string name="search">Buscar</string>
     <string name="search_results">Resultados de Búsqueda</string>
-    <string name="copied_to_clipboard">Texto copiado al portapapeles</string>
     <string name="copy_all">Copiar Todo</string>
     <string name="increase_text_size">Aumentar Tamaño</string>
     <string name="decrease_text_size">Reducir Tamaño</string>
@@ -144,13 +97,9 @@
     <string name="this_is_experimental_message">Esta característica de la aplicación aún está en desarrollo y no es estable ni completamente correcta.</string>
     <string name="go_back">Regresar</string>
     <string name="selectable_text">Texto Seleccionable de la Página</string>
-    <string name="show_copy_dialog_summary">Mostrar un pop-up que tiene el texto extraído de la página al presionar y mantener.</string>
-    <string name="show_copy_dialog_title">Mostrar Diálogo de Copiar Texto</string>
     <string name="copy_page_text">Copiar Texto de la Página</string>
     <string name="turn_page_by_volume_buttons_title">Cambiar Página con Botones de Volumen</string>
     <string name="turn_page_by_volume_buttons_summary">Ir a la página siguiente o anterior usando los botones físicos de volumen</string>
-    <string name="dont_pop_up">¡No mostrar!</string>
-    <string name="text_mode">Modo de Texto</string>
     <string name="go_to_page">Ir a la Página</string>
     <string name="no_input">¡Sin Entrada!</string>
     <string name="go_to">Ir a</string>
@@ -186,22 +135,15 @@
     <string name="page_out_of_bound" tools:ignore="PluralsCandidate">La página #%d no existe en este PDF.</string>
     <string name="press_back_again">Presione volver para salir</string>
     <string name="dracula_theme">Tema Drácula</string>
-    <string name="non_clickable_pdf_icon">ícono de PDF no clicable</string>
-    <string name="recently_opened">Recientemente Abierto</string>
     <string name="delete">Eliminar</string>
     <string name="delete_dialog_title">¿Estás seguro?</string>
     <string name="delete_dialog_message">Eliminar el registro guardado hará que la aplicación olvide todo lo que sabe sobre el PDF.</string>
     <string name="list_mode">Modo Lista</string>
-    <string name="filter_list_dialog_title">Filtrar Archivos</string>
     <string name="status">Estado</string>
-    <string name="favorite">Favorito</string>
 
     <string name="favorite_icon">ícono de favorito</string>
     <string name="last_opened_key">Última apertura:</string>
     <string name="pdf_cover_image">Imagen de portada del PDF</string>
-    <string name="all_files">Todos los Archivos</string>
-    <string name="about_record">Acerca del Registro</string>
-    <string name="record_percentage_template">(%d%%)</string>
     <string name="pages">páginas</string>
     <string name="exit">Salir</string>
     <string name="rotate">Girar</string>
@@ -242,6 +184,138 @@
     <string name="reload_pdf">Recargar PDF</string>
     <string name="text_extraction">Extracción de texto</string>
     <string name="search_in_page">Buscar en la página</string>
-
+    <string name="actions">Acciones</string>
+    <string name="add_signature">Agregar firma</string>
+    <string name="advanced_summary">Límites de renderizado y opciones técnicas del lector</string>
+    <string name="always_hide_margins">Ocultar siempre los márgenes de la página</string>
+    <string name="always_hide_margins_summary">Ocultar automáticamente los márgenes vacíos de la página al abrir un PDF. El análisis de márgenes se ejecuta una vez por PDF la primera vez que se usa.</string>
+    <string name="analyzing_margins_progress">Analizando márgenes… %1$d/%2$d</string>
+    <string name="anti_aliasing_summary">Suavizar bordes de texto y página durante el renderizado. Por lo general mejora la apariencia con poco costo de rendimiento.</string>
+    <string name="back_to_page">Volver a la página %1$d</string>
+    <string name="back_to_pdf">Volver al PDF</string>
+    <string name="back_to_table_of_contents">Volver al índice</string>
+    <string name="black">Negro</string>
+    <string name="choose">Elegir</string>
+    <string name="collapse_all">Colapsar todo</string>
+    <string name="copy">Copiar</string>
+    <string name="crop_margins">Ocultar márgenes</string>
+    <string name="customize_controls">Personalizar controles</string>
+    <string name="customize_controls_summary">Barra de herramientas, atajos, botones de pantalla completa e información de pantalla completa</string>
+    <string name="dark">Oscuro</string>
+    <string name="default_text_mode">Abrir en modo texto por defecto</string>
+    <string name="default_text_mode_summary">Cambiar al modo texto inmediatamente después de abrir un PDF.</string>
+    <string name="detect_existing_highlights_summary">Seleccionar texto que coincida exactamente con un resaltado muestra sus acciones en lugar de crear uno nuevo.</string>
+    <string name="detect_existing_highlights_title">Detectar resaltados existentes</string>
+    <string name="discard">Descartar</string>
+    <string name="dracula">Drácula</string>
+    <string name="drag_to_reorder">Arrastrar para reordenar</string>
+    <string name="expand_all">Expandir todo</string>
+    <string name="font_embedded">incrustado</string>
+    <string name="font_not_embedded">no incrustado</string>
+    <string name="form_field">Campo de formulario</string>
+    <string name="form_field_update_failed">No se pudo actualizar el campo de formulario</string>
+    <string name="fullscreen_buttons">Acciones de pantalla completa</string>
+    <string name="fullscreen_buttons_summary">Elija qué acciones aparecen en modo de pantalla completa.</string>
+    <string name="fullscreen_page_info">Página %1$d / %2$d · %3$d%%</string>
+    <string name="fullscreen_page_number_info">Página %1$d / %2$d</string>
+    <string name="fullscreen_percentage_info">%1$d%%</string>
+    <string name="highlight_blue">Resaltar azul</string>
+    <string name="highlight_failed">No se pudo agregar el resaltado</string>
+    <string name="highlight_green">Resaltar verde</string>
+    <string name="highlight_orange">Resaltar naranja</string>
+    <string name="highlight_pink_red">Resaltar rosa-rojo</string>
+    <string name="highlight_save_failed">No se pudieron guardar los resaltados. Elija una ubicación de guardado e intente nuevamente.</string>
+    <string name="highlight_update_failed">No se pudo actualizar el resaltado</string>
+    <string name="highlight_yellow">Resaltar amarillo</string>
+    <string name="highlights_saved">Resaltados guardados</string>
+    <string name="horizontal_lock_action">Bloqueo horizontal</string>
+    <string name="horizontal_scrolling_summary">Navegar páginas horizontalmente en lugar de verticalmente. MJ PDF intentará detectar automáticamente la dirección de lectura correcta. Puede anularla por PDF desde Menú &gt; Dirección de lectura después de habilitar el desplazamiento horizontal.</string>
+    <string name="http_online_pdf_warning">Los enlaces HTTP no están cifrados. Otras personas en la red pueden ver o modificar el archivo. Toque Proceder de todos modos para abrirlo.</string>
+    <string name="inline_text_selection_summary">Habilite la selección y copia de texto directamente desde la vista de página PDF.</string>
+    <string name="inline_text_selection_title">Habilitar selección de texto en páginas PDF</string>
+    <string name="invalid_online_pdf_link">Ingrese un enlace HTTP o HTTPS válido.</string>
+    <string name="keep_screen_on_summary">Evite que la pantalla se duerma mientras lee.</string>
+    <string name="light">Claro</string>
+    <string name="max_zoom">Zoom máximo</string>
+    <string name="max_zoom_summary">Establezca el nivel de zoom más alto permitido en el visor de PDF.</string>
+    <string name="none">Ninguno</string>
+    <string name="online_pdf_link">Enlace PDF en línea</string>
+    <string name="open_online_pdf">Abrir PDF en línea</string>
+    <string name="page_x_of_y">Página %1$d de %2$d</string>
+    <string name="part_size">Tamaño de mosaico de renderizado</string>
+    <string name="part_size_summary">Ajuste el tamaño de los mosaicos de renderizado de página. Valores más pequeños pueden reducir el uso de memoria. Valores más grandes pueden renderizar más rápido.</string>
+    <string name="pdf_fonts">Fuentes</string>
+    <string name="pdf_page_size">Tamaño de página</string>
+    <string name="pdf_page_size_mixed">Mezclado</string>
+    <string name="pdf_theme_follows_system">El tema de páginas PDF está configurado en Sistema. Elija Claro u Oscuro en Configuración para usar el cambio manual de tema.</string>
+    <string name="primary_button_action">Botón principal de la barra de herramientas</string>
+    <string name="quality_summary">Renderice páginas con mayor fidelidad de color usando ARGB_8888 en lugar de RGB_565. Puede ser más lento y usar más memoria.</string>
+    <string name="reading_direction">Dirección de lectura</string>
+    <string name="reading_direction_auto_ltr">Automático (izquierda a derecha)</string>
+    <string name="reading_direction_auto_rtl">Automático (derecha a izquierda)</string>
+    <string name="reading_direction_ltr">Izquierda a derecha</string>
+    <string name="reading_direction_message">El desplazamiento horizontal debe estar habilitado para usar la dirección de lectura.</string>
+    <string name="reading_direction_rtl">Derecha a izquierda</string>
+    <string name="restore_unsaved_highlights_message">MJ PDF encontró una copia de recuperación de resaltados no guardados para este documento. ¿Restaurarla o descartarla y abrir el archivo original?</string>
+    <string name="restore_unsaved_highlights_title">¿Restaurar resaltados no guardados?</string>
+    <string name="save_as_new_copy">Guardar como nueva copia</string>
+    <string name="save_highlights">Guardar resaltados</string>
+    <string name="saved_copy_found">Copia guardada encontrada</string>
+    <string name="saved_copy_found_message">Este documento coincide con un PDF que guardó anteriormente. Actualice esa copia guardada la próxima vez, o guárdelo como una nueva copia?</string>
+    <string name="search_ignore_accents_summary">Coincidir letras independientemente de acentos y signos diacríticos (é = e, č = c, ž = z).</string>
+    <string name="search_ignore_accents_title">Ignorar diacríticos y acentos de letras en la búsqueda (como é, č, ž)</string>
+    <string name="search_web">Buscar en la web</string>
+    <string name="secondary_button_action">Botón secundario de la barra de herramientas</string>
+    <string name="selected_text">Texto seleccionado</string>
+    <string name="sepia">Sepia</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_appearance_summary">Tema, renderizado, espaciado y márgenes</string>
+    <string name="settings_current_value">Actual: %1$d</string>
+    <string name="settings_reading">Lectura</string>
+    <string name="settings_reading_summary">Desplazamiento, gestos, movimiento de página y comportamiento de pantalla</string>
+    <string name="settings_search_hint">Buscar configuraciones</string>
+    <string name="settings_search_no_results">No hay configuraciones coincidentes</string>
+    <string name="settings_text">Texto</string>
+    <string name="settings_text_summary">Modo texto, selección de texto y comportamiento de copia</string>
+    <string name="shortcut_bar_buttons">Acciones de la barra de atajos</string>
+    <string name="shortcut_bar_buttons_summary">Elija qué acciones aparecen en la barra de atajos.</string>
+    <string name="show_margins">Mostrar márgenes</string>
+    <string name="show_scroll_handle_page_count_summary">Mostrar el controlador de desplazamiento como página actual/total de páginas en lugar de solo página actual.</string>
+    <string name="show_scroll_handle_page_count_title">Mostrar conteo de páginas en el controlador de desplazamiento</string>
+    <string name="signature_clear">Borrar</string>
+    <string name="signature_color_black">Tinta negra</string>
+    <string name="signature_color_blue">Tinta azul</string>
+    <string name="signature_color_green">Tinta verde</string>
+    <string name="signature_color_red">Tinta roja</string>
+    <string name="signature_commit_failed">No se pudo agregar la firma</string>
+    <string name="signature_dialog_title">Dibuje su firma</string>
+    <string name="signature_pending_hint">Arrastre para posicionar, luego presione guardar para aplicar</string>
+    <string name="signature_place">Colocar</string>
+    <string name="system">Sistema</string>
+    <string name="text_mode">Modo texto</string>
+    <string name="text_mode_appearance">Configuración del lector</string>
+    <string name="text_mode_failed_page">No se pudo extraer texto de esta página.</string>
+    <string name="text_mode_font">Fuente</string>
+    <string name="text_mode_font_mono">Monoespaciado</string>
+    <string name="text_mode_font_sans">Sans</string>
+    <string name="text_mode_font_serif">Serif</string>
+    <string name="text_mode_line_spacing">Interlineado</string>
+    <string name="text_mode_loading_page">Cargando página…</string>
+    <string name="text_mode_margins">Márgenes</string>
+    <string name="text_mode_next_short">Siguiente</string>
+    <string name="text_mode_no_text">Sin texto extraíble en esta página.</string>
+    <string name="text_mode_page_counter">%1$d/%2$d</string>
+    <string name="text_mode_page_label">Página %1$d</string>
+    <string name="text_mode_pdf_short">PDF</string>
+    <string name="text_mode_previous_short">Anterior</string>
+    <string name="text_mode_readable_line_length">Longitud de línea legible</string>
+    <string name="text_mode_retry">Reintentar</string>
+    <string name="text_mode_settings_short">Configuración</string>
+    <string name="text_mode_table_short">Índice</string>
+    <string name="text_mode_theme">Tema</string>
+    <string name="text_size">Tamaño de texto</string>
+    <string name="unsaved_highlights">No guardados</string>
+    <string name="unsaved_highlights_prompt">¿Guardar sus resaltados antes de salir de este documento?</string>
+    <string name="update_existing_file">Actualizar archivo existente</string>
 
 </resources>

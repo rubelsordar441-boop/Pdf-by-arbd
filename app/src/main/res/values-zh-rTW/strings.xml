@@ -1,43 +1,4 @@
 <resources >
-    <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="what_is_new">
         * 新增对阿拉伯语、中文、土耳其语、德语、西班牙语、葡萄牙语、印地语、俄语的支持。\n\n
         * 搜索增强功能：返回结果按钮；更好的高亮显示。\n\n
@@ -57,17 +18,11 @@
     <string name="save_to_download_failed">無法將檔案儲存到「下載」資料夾。</string>
     <string name="action_about">關於</string>
     <string name="intro">重播簡介</string>
-    <string name="email">電子郵件（Mum）</string>
-    <string name="description_open">完全免費且無任何限制。\n您可以自由地閱讀、編輯、分享和重新散佈此應用程式及其原始碼。</string>
-    <string name="title_open">這是你的</string>
-    <string name="description_intro">一個快速、簡單且功能強大的 PDF 閱讀器</string>
     <string name="myLicense">授權</string>
     <string name="privacy">隱私政策</string>
     <string name="appChangelog">功能／更新日誌</string>
     <string name="done">DONE</string>
     <string name="ok">確認</string>
-    <string name="title_permission">儲存權限</string>
-    <string name="description_permission">此應用程式會請求儲存權限以便能讀取／寫入文件。</string>
     <string name="libs">開放原始碼庫</string>
     <string name="code">原始碼</string>
     <string name="share">分享</string>
@@ -106,7 +61,6 @@
     <string name="exit_fullscreen_message">點擊螢幕將在左上角顯示一個 X 按鈕。點擊它以退出全螢幕。</string>
     <string name="exit_fullscreen_title">如何退出全螢幕</string>
     <string name="exit_fullscreen_positive">不再顯示</string>
-    <string name="about_app">MJ PDF 是由 Mudlej 製作的一款快速、簡約、功能強大且完全免費的 PDF 閱讀器。</string>
     <string name="permission_denied">權限被拒絕</string>
     <string name="error_load_file_name">無法取得檔案名稱</string>
     <string name="cannot_load_page">"無法加載頁面 "</string>
@@ -128,7 +82,6 @@
     <string name="no_bookmarks">此檔案不含書籤</string>
     <string name="additional_options">更多</string>
     <string name="search_results">搜尋結果</string>
-    <string name="copied_to_clipboard">文字已複製到剪貼簿</string>
     <string name="copy_all">全部複製</string>
     <string name="increase_text_size">放大字體</string>
     <string name="decrease_text_size">縮小字體</string>
@@ -138,12 +91,9 @@
     <string name="this_is_experimental_message">此 App 功能仍在開發中，並不穩定或完全正確。</string>
     <string name="go_back">返回</string>
     <string name="selectable_text">可選擇的頁面文字</string>
-    <string name="show_copy_dialog_summary">長按時顯示包含頁面已提取文字的彈出視窗。</string>
-    <string name="show_copy_dialog_title">顯示複製文字對話框</string>
     <string name="copy_page_text">複製頁面文字</string>
     <string name="turn_page_by_volume_buttons_title">用音量鍵翻頁</string>
     <string name="turn_page_by_volume_buttons_summary">使用實體音量鍵前往下一頁或上一頁</string>
-    <string name="dont_pop_up">不要彈出！</string><string name="text_mode">文字模式</string>
     <string name="go_to_page">前往頁面</string>
     <string name="no_input">無輸入！</string>
     <string name="go_to">前往</string>
@@ -178,21 +128,14 @@
     <string name="page_out_of_bound">PDF 中不存在第 #%d 頁。</string>
     <string name="press_back_again">再按一次返回以退出</string>
     <string name="dracula_theme">Dracula 主題</string>
-    <string name="non_clickable_pdf_icon">不可點擊的 PDF 圖示</string>
-    <string name="recently_opened">最近開啟</string>
     <string name="delete">刪除</string>
     <string name="delete_dialog_title">您確定嗎？</string>
     <string name="delete_dialog_message">刪除儲存紀錄將會使應用程式忘記所有關於該 PDF 的資訊。</string>
     <string name="list_mode">列表模式</string>
-    <string name="filter_list_dialog_title">篩選檔案</string>
     <string name="status">狀態</string>
-    <string name="favorite">最愛</string>
     <string name="favorite_icon">最愛圖示</string>
     <string name="last_opened_key">最後開啟：</string>
     <string name="pdf_cover_image">PDF 封面圖片</string>
-    <string name="all_files">所有檔案</string>
-    <string name="about_record">關於紀錄</string>
-    <string name="record_percentage_template">（%d%%）</string>
     <string name="pages">頁面</string>
 
     <string name="exit">退出</string>
@@ -237,5 +180,138 @@
     <string name="space_between_pages">頁面之間的空間</string>
     <string name="text_extraction">文字提取</string>
     <string name="search_in_page">在頁面中搜索</string>
+    <string name="actions">動作</string>
+    <string name="add_signature">新增簽名</string>
+    <string name="advanced_summary">渲染限制和技術閱讀器選項</string>
+    <string name="always_hide_margins">一律隱藏頁面邊距</string>
+    <string name="always_hide_margins_summary">開啟 PDF 時自動隱藏空白頁面邊距。邊距分析會在首次使用時對每個 PDF 執行一次。</string>
+    <string name="analyzing_margins_progress">正在分析邊距… %1$d/%2$d</string>
+    <string name="anti_aliasing_summary">渲染時平滑文字和頁面邊緣。通常可改善外觀，且性能成本很低。</string>
+    <string name="back_to_page">返回第 %1$d 頁</string>
+    <string name="back_to_pdf">返回 PDF</string>
+    <string name="back_to_table_of_contents">返回目錄</string>
+    <string name="black">黑色</string>
+    <string name="choose">選擇</string>
+    <string name="collapse_all">全部收合</string>
+    <string name="copy">複製</string>
+    <string name="crop_margins">隱藏邊距</string>
+    <string name="customize_controls">自訂控制項</string>
+    <string name="customize_controls_summary">工具列、快捷鍵、全螢幕按鈕和全螢幕資訊</string>
+    <string name="dark">深色</string>
+    <string name="default_text_mode">預設以文字模式開啟</string>
+    <string name="default_text_mode_summary">開啟 PDF 後立即切換到文字模式。</string>
+    <string name="detect_existing_highlights_summary">選取與現有醒目標示完全相符的文字時，會顯示其動作而非建立新的醒目標示。</string>
+    <string name="detect_existing_highlights_title">偵測現有醒目標示</string>
+    <string name="discard">捨棄</string>
+    <string name="dracula">Dracula</string>
+    <string name="drag_to_reorder">拖曳以重新排序</string>
+    <string name="expand_all">全部展開</string>
+    <string name="font_embedded">已嵌入</string>
+    <string name="font_not_embedded">未嵌入</string>
+    <string name="form_field">表單欄位</string>
+    <string name="form_field_update_failed">無法更新表單欄位</string>
+    <string name="fullscreen_buttons">全螢幕動作</string>
+    <string name="fullscreen_buttons_summary">選擇在全螢幕模式中顯示的動作。</string>
+    <string name="fullscreen_page_info">第 %1$d 頁 / 共 %2$d 頁 · %3$d%%</string>
+    <string name="fullscreen_page_number_info">第 %1$d 頁 / 共 %2$d 頁</string>
+    <string name="fullscreen_percentage_info">%1$d%%</string>
+    <string name="highlight_blue">藍色醒目標示</string>
+    <string name="highlight_failed">無法新增醒目標示</string>
+    <string name="highlight_green">綠色醒目標示</string>
+    <string name="highlight_orange">橘色醒目標示</string>
+    <string name="highlight_pink_red">粉紅-紅色醒目標示</string>
+    <string name="highlight_save_failed">無法儲存醒目標示。請選擇儲存位置後再試。</string>
+    <string name="highlight_update_failed">無法更新醒目標示</string>
+    <string name="highlight_yellow">黃色醒目標示</string>
+    <string name="highlights_saved">醒目標示已儲存</string>
+    <string name="horizontal_lock_action">水平鎖定</string>
+    <string name="horizontal_scrolling_summary">以水平而非垂直方式瀏覽頁面。MJ PDF 會嘗試自動偵測正確的閱讀方向。啟用水平捲動後，您可從「選單 > 閱讀方向」為每個 PDF 覆寫此設定。</string>
+    <string name="http_online_pdf_warning">HTTP 連結未加密。網路上的其他人可能會看到或修改檔案。點選「仍要繼續」以開啟。</string>
+    <string name="inline_text_selection_summary">啟用直接從 PDF 頁面檢視選取和複製文字的功能。</string>
+    <string name="inline_text_selection_title">啟用 PDF 頁面上的文字選取</string>
+    <string name="invalid_online_pdf_link">請輸入有效的 HTTP 或 HTTPS 連結。</string>
+    <string name="keep_screen_on_summary">閱讀時防止螢幕進入睡眠狀態。</string>
+    <string name="light">淺色</string>
+    <string name="max_zoom">最大縮放</string>
+    <string name="max_zoom_summary">設定 PDF 檢視器允許的最高縮放等級。</string>
+    <string name="none">無</string>
+    <string name="online_pdf_link">線上 PDF 連結</string>
+    <string name="open_online_pdf">開啟線上 PDF</string>
+    <string name="page_x_of_y">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="part_size">渲染區塊大小</string>
+    <string name="part_size_summary">調整頁面渲染區塊的大小。較小的值可減少記憶體用量。較大的值可加快渲染速度。</string>
+    <string name="pdf_fonts">字型</string>
+    <string name="pdf_page_size">頁面大小</string>
+    <string name="pdf_page_size_mixed">混合</string>
+    <string name="pdf_theme_follows_system">PDF 頁面主題設為「系統」。請在「設定」中選擇「淺色」或「深色」以手動切換主題。</string>
+    <string name="primary_button_action">主要工具列按鈕</string>
+    <string name="quality_summary">使用 ARGB_8888 而非 RGB_565，以更高的色彩保真度渲染頁面。可能較慢且使用更多記憶體。</string>
+    <string name="reading_direction">閱讀方向</string>
+    <string name="reading_direction_auto_ltr">自動（由左至右）</string>
+    <string name="reading_direction_auto_rtl">自動（由右至左）</string>
+    <string name="reading_direction_ltr">由左至右</string>
+    <string name="reading_direction_message">必須啟用水平捲動才能使用閱讀方向。</string>
+    <string name="reading_direction_rtl">由右至左</string>
+    <string name="restore_unsaved_highlights_message">MJ PDF 找到此文件未儲存的醒目標示還原副本。要還原還是捨棄並開啟原始檔案？</string>
+    <string name="restore_unsaved_highlights_title">還原未儲存的醒目標示？</string>
+    <string name="save_as_new_copy">另存新檔</string>
+    <string name="save_highlights">儲存醒目標示</string>
+    <string name="saved_copy_found">找到已儲存的副本</string>
+    <string name="saved_copy_found_message">此文件與您先前儲存的 PDF 相符。要更新該已儲存的副本，還是另存新檔？</string>
+    <string name="search_ignore_accents_summary">比對字母時忽略重音和變音符號（é = e、č = c、ž = z）。</string>
+    <string name="search_ignore_accents_title">搜尋時忽略變音符號和字母重音（如 é、č、ž）</string>
+    <string name="search_web">搜尋網路</string>
+    <string name="secondary_button_action">次要工具列按鈕</string>
+    <string name="selected_text">已選取的文字</string>
+    <string name="sepia">深褐色</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="settings_appearance_summary">主題、渲染、間距和邊距</string>
+    <string name="settings_current_value">目前：%1$d</string>
+    <string name="settings_reading">閱讀</string>
+    <string name="settings_reading_summary">捲動、手勢、頁面移動和螢幕行為</string>
+    <string name="settings_search_hint">搜尋設定</string>
+    <string name="settings_search_no_results">沒有符合的設定</string>
+    <string name="settings_text">文字</string>
+    <string name="settings_text_summary">文字模式、文字選取和複製行為</string>
+    <string name="shortcut_bar_buttons">快捷列動作</string>
+    <string name="shortcut_bar_buttons_summary">選擇快捷列中顯示的動作。</string>
+    <string name="show_margins">顯示邊距</string>
+    <string name="show_scroll_handle_page_count_summary">將捲動控制顯示為「目前頁碼/總頁數」，而非僅顯示目前頁碼。</string>
+    <string name="show_scroll_handle_page_count_title">在捲動控制中顯示頁數</string>
+    <string name="signature_clear">清除</string>
+    <string name="signature_color_black">黑色墨水</string>
+    <string name="signature_color_blue">藍色墨水</string>
+    <string name="signature_color_green">綠色墨水</string>
+    <string name="signature_color_red">紅色墨水</string>
+    <string name="signature_commit_failed">無法新增簽名</string>
+    <string name="signature_dialog_title">繪製您的簽名</string>
+    <string name="signature_pending_hint">拖曳以定位，然後按下儲存以套用</string>
+    <string name="signature_place">放置</string>
+    <string name="system">系統</string>
+    <string name="text_mode">文字模式</string>
+    <string name="text_mode_appearance">閱讀器設定</string>
+    <string name="text_mode_failed_page">無法從此頁面提取文字。</string>
+    <string name="text_mode_font">字型</string>
+    <string name="text_mode_font_mono">等寬</string>
+    <string name="text_mode_font_sans">無襯線</string>
+    <string name="text_mode_font_serif">襯線</string>
+    <string name="text_mode_line_spacing">行距</string>
+    <string name="text_mode_loading_page">正在載入頁面…</string>
+    <string name="text_mode_margins">邊距</string>
+    <string name="text_mode_next_short">下一頁</string>
+    <string name="text_mode_no_text">此頁面沒有可提取的文字。</string>
+    <string name="text_mode_page_counter">%1$d/%2$d</string>
+    <string name="text_mode_page_label">第 %1$d 頁</string>
+    <string name="text_mode_pdf_short">PDF</string>
+    <string name="text_mode_previous_short">上一頁</string>
+    <string name="text_mode_readable_line_length">可讀行長</string>
+    <string name="text_mode_retry">重試</string>
+    <string name="text_mode_settings_short">設定</string>
+    <string name="text_mode_table_short">目錄</string>
+    <string name="text_mode_theme">主題</string>
+    <string name="text_size">文字大小</string>
+    <string name="unsaved_highlights">未儲存</string>
+    <string name="unsaved_highlights_prompt">離開此文件前要儲存醒目標示嗎？</string>
+    <string name="update_existing_file">更新現有檔案</string>
 
 </resources>

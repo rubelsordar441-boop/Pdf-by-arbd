@@ -1,356 +1,417 @@
+// Written by Mudlej. License is GPLv3.
+
 package com.gitlab.mudlej.MjPdfReader.ui.home
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import android.util.Log
-import android.view.Menu
-import android.view.MenuItem
-import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.SearchView
-import androidx.core.content.ContextCompat
+import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 import com.gitlab.mudlej.MjPdfReader.R
+import com.gitlab.mudlej.MjPdfReader.pdf.PDF
 import com.gitlab.mudlej.MjPdfReader.data.Preferences
 import com.gitlab.mudlej.MjPdfReader.databinding.ActivityHomeBinding
-import com.gitlab.mudlej.MjPdfReader.databinding.RecordAboutDialogBinding
-import com.gitlab.mudlej.MjPdfReader.enums.ListFilter
-import com.gitlab.mudlej.MjPdfReader.enums.ReadingStatus
-import com.gitlab.mudlej.MjPdfReader.manager.database.DatabaseManager
-import com.gitlab.mudlej.MjPdfReader.manager.database.DatabaseManagerImpl
-import com.gitlab.mudlej.MjPdfReader.manager.permission.PermissionManager
-import com.gitlab.mudlej.MjPdfReader.manager.storage.StorageManager
-import com.gitlab.mudlej.MjPdfReader.repository.AppDatabase
-import com.gitlab.mudlej.MjPdfReader.repository.PdfRecord
-import com.gitlab.mudlej.MjPdfReader.ui.main.MainActivity
-import com.gitlab.mudlej.MjPdfReader.util.ColorUtil
-import com.gitlab.mudlej.MjPdfReader.util.FileUtil
-import com.gitlab.mudlej.MjPdfReader.util.StringUtil.formatEnumToTitle
-import com.gitlab.mudlej.MjPdfReader.util.StringUtil.formatTitleToEnum
-import com.gitlab.mudlej.MjPdfReader.util.divideToPercent
-import com.gitlab.mudlej.MjPdfReader.util.showOptionalIcons
+import com.gitlab.mudlej.MjPdfReader.data.entity.ReadingStatus
+import com.gitlab.mudlej.MjPdfReader.data.HistoryCleaner
+import com.gitlab.mudlej.MjPdfReader.data.HistoryPolicy
+import com.gitlab.mudlej.MjPdfReader.data.PdfRepository
+import com.gitlab.mudlej.MjPdfReader.data.annotation.AnnotationJournal
+import com.gitlab.mudlej.MjPdfReader.data.signature.SignatureStore
+import com.gitlab.mudlej.MjPdfReader.core.PermissionManager
+import com.gitlab.mudlej.MjPdfReader.data.AppDatabase
+import com.gitlab.mudlej.MjPdfReader.ui.reader.showAppFeaturesDialog
+import com.gitlab.mudlej.MjPdfReader.ui.reader.MainActivity
+import com.gitlab.mudlej.MjPdfReader.ui.intro.MainIntroActivity
+import com.gitlab.mudlej.MjPdfReader.core.io.PersistedGrantKeeper
+import com.gitlab.mudlej.MjPdfReader.core.text.StringUtil.formatEnumToTitle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
-import com.shockwave.pdfium.PdfiumCore
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import com.google.android.material.tabs.TabLayoutMediator
+import java.io.File
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
-class HomeActivity : AppCompatActivity(), RecordFunctions {
+class HomeActivity : AppCompatActivity(), HomeItemFunctions {
 
-    private lateinit var permissionManager: PermissionManager
-    private lateinit var databaseManager: DatabaseManager
     private lateinit var binding: ActivityHomeBinding
-    private lateinit var listFilter: ListFilter
-    private lateinit var pdfiumCore: PdfiumCore
     private lateinit var pref: Preferences
+    private lateinit var pdfRepository: PdfRepository
+    private lateinit var historyPolicy: HistoryPolicy
+    private lateinit var historyCleaner: HistoryCleaner
+    private lateinit var permissionManager: PermissionManager
+    private lateinit var coverCache: CoverCache
+    private lateinit var libraryController: HomeLibraryController
+    private lateinit var libraryScanner: LibraryScanner
+    private lateinit var selectionController: HomeSelectionController
+    private lateinit var relocateController: RelocateController
+    private lateinit var menuDialog: HomeMenuDialog
+    private lateinit var recordOptionsDialog: RecordOptionsDialog
+    private lateinit var searchResultsAdapter: LibraryAdapter
+    private lateinit var recentTab: RecentTabController
+    private lateinit var libraryTab: LibraryTabController
+    private lateinit var foldersTab: FoldersTabController
 
-    private val recordAdapter = RecordAdapter(this, this)
-    private var records: List<PdfRecord> = listOf()
+    private var allItems: List<HomeItem> = emptyList()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityHomeBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // init
-        databaseManager = DatabaseManagerImpl(AppDatabase.getInstance(applicationContext))
-        pref = Preferences(PreferenceManager.getDefaultSharedPreferences(this))
-        permissionManager = PermissionManager(this)
-        listFilter = pref.getListFilter()
-        pdfiumCore = PdfiumCore(this)
-
-        initUi()
-        initRecordList()
-    }
-
-    private fun loadAllFiles() {
-        val storageManager = StorageManager()
-        lifecycleScope.launch {
-            val filesMap = storageManager.scanPdfFilesWithHash(this@HomeActivity)
-
-            // back to the UI
-            withContext(Dispatchers.Main) {
-                recordAdapter.submitList(filesMap.map { PdfRecord.from(this@HomeActivity, it) })
-                postSetFilter(getString(R.string.all_files))
-            }
+    private val foldersBackCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            foldersTab.goBack()
         }
     }
 
-    private fun hideProgressBar() {
-        binding.swipeRecordList.isRefreshing = false
+    private var pickIncognito = false
+
+    private val pdfPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val incognito = pickIncognito
+        pickIncognito = false
+        if (uri != null) {
+            if (!incognito) {
+                PersistedGrantKeeper.takeReadGrant(this, uri)
+            }
+            openInReader(uri, incognito = incognito)
+        }
     }
 
-    private fun showProgressBar() {
-        binding.swipeRecordList.isRefreshing = true
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        pref = Preferences(PreferenceManager.getDefaultSharedPreferences(this))
+
+        if (pref.getFirstInstall()) {
+            pref.setFirstInstall(false)
+            pref.setShowFeaturesDialog(true)
+            startActivity(Intent(this, MainIntroActivity::class.java))
+        }
+
+        if (pref.getHomeDisabled()) {
+            startActivity(Intent(this, MainActivity::class.java))
+            overridePendingTransition(0, 0)
+            finish()
+            return
+        }
+
+        binding = ActivityHomeBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        pdfRepository = PdfRepository(AppDatabase.getInstance(applicationContext))
+        coverCache = CoverCache.getInstance(applicationContext)
+        historyPolicy = HistoryPolicy(pref)
+        historyCleaner = HistoryCleaner(
+            pdfRepository,
+            AnnotationJournal(applicationContext),
+            SignatureStore(applicationContext),
+            coverCache,
+        )
+        permissionManager = PermissionManager(this) { onStorageAccessChanged() }
+        libraryController = HomeLibraryController(pdfRepository, pref)
+        libraryScanner = LibraryScanner.getInstance(applicationContext)
+
+        recordOptionsDialog = RecordOptionsDialog(
+            this,
+            pdfRepository,
+            coverCache,
+            libraryScanner,
+            historyPolicy,
+            historyCleaner,
+            lifecycleScope,
+            onOpenIncognito = { item ->
+                openInReader(item.uri, item.hash.takeUnless { item.isScanOnly }, incognito = true)
+            },
+            onChanged = ::refresh,
+        )
+        recentTab = RecentTabController(
+            coverCache,
+            lifecycleScope,
+            this,
+            libraryController,
+        )
+        libraryTab = LibraryTabController(
+            this,
+            pref,
+            coverCache,
+            lifecycleScope,
+            this,
+            selection = { selectionController.selectedHashes },
+            libraryController = libraryController,
+            libraryScanner = libraryScanner,
+            hasFullAccess = { permissionManager.hasFullAccess() },
+            onGrantAccessClicked = { permissionManager.requestFullAccess() },
+            onFilterChanged = ::refresh,
+        )
+        foldersTab = FoldersTabController(
+            this,
+            pref,
+            coverCache,
+            lifecycleScope,
+            this,
+            onGrantAccessClicked = { permissionManager.requestFullAccess() },
+            hasFullAccess = { permissionManager.hasFullAccess() },
+            libraryController = libraryController,
+            onNavigationChanged = ::updateFoldersBackState,
+        )
+
+        selectionController = HomeSelectionController(
+            this,
+            currentItems = { libraryTab.currentGridItems() },
+            onSelectionChanged = { libraryTab.notifySelectionChanged() },
+            onStatusBatch = ::statusBatch,
+            onDeleteBatch = ::deleteBatch,
+        )
+        relocateController = RelocateController(
+            this,
+            pdfRepository,
+            libraryScanner,
+            lifecycleScope,
+            onOpen = ::openInReader,
+            onHealed = ::refresh,
+        )
+
+        setupPager()
+        setupSearch()
+        menuDialog = HomeMenuDialog(
+            this,
+            pref,
+            currentTab = { currentTab() },
+            onViewModeChanged = { libraryTab.applyViewMode() },
+            onGridSizeChanged = { libraryTab.applyGridSize() },
+            onSortChanged = ::refresh,
+            onFolderModeChanged = { foldersTab.onModeChanged() },
+            onShowStats = {
+                showLibraryStatsDialog(this, allItems, libraryScanner.index.value.entries)
+            },
+        )
+        onBackPressedDispatcher.addCallback(this, foldersBackCallback)
+        binding.searchBar.inflateMenu(R.menu.home_search_bar)
+        binding.searchBar.setOnMenuItemClickListener { menuItem ->
+            if (menuItem.itemId == R.id.homeMenuOption) {
+                menuDialog.show()
+                true
+            } else {
+                false
+            }
+        }
+        binding.openPdfFab.setOnClickListener { pdfPicker.launch(arrayOf(PDF.FILE_TYPE)) }
+        binding.openPdfFab.setOnLongClickListener {
+            pickIncognito = true
+            Toast.makeText(this, R.string.open_in_incognito_hint, Toast.LENGTH_SHORT).show()
+            pdfPicker.launch(arrayOf(PDF.FILE_TYPE))
+            true
+        }
+
+        lifecycleScope.launch {
+            libraryScanner.index.collect { refresh() }
+        }
+
+        showAppFeaturesDialogOnFirstRun()
+        handleRelocateIntent(intent)
+    }
+
+    private fun setupPager() {
+        binding.homePager.adapter = HomeTabsAdapter { tab, recyclerView ->
+            when (tab) {
+                HomeTab.RECENT -> recentTab.attach(recyclerView)
+                HomeTab.LIBRARY -> libraryTab.attach(recyclerView)
+                HomeTab.FOLDERS -> foldersTab.attach(recyclerView)
+            }
+        }
+        binding.homePager.offscreenPageLimit = HomeTab.entries.size - 1
+
+        TabLayoutMediator(binding.homeTabs, binding.homePager) { tab, position ->
+            tab.setText(
+                when (HomeTab.entries[position]) {
+                    HomeTab.RECENT -> R.string.home_tab_recent
+                    HomeTab.LIBRARY -> R.string.home_tab_library
+                    HomeTab.FOLDERS -> R.string.home_tab_folders
+                }
+            )
+        }.attach()
+
+        binding.homePager.setCurrentItem(pref.getHomeTab().ordinal, false)
+        binding.homePager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                pref.setHomeTab(HomeTab.entries[position])
+                if (HomeTab.entries[position] != HomeTab.LIBRARY) {
+                    selectionController.finish()
+                }
+                updateFoldersBackState()
+            }
+        })
+    }
+
+    private fun updateFoldersBackState() {
+        foldersBackCallback.isEnabled =
+            currentTab() == HomeTab.FOLDERS && foldersTab.canGoBack()
+    }
+
+    private fun currentTab(): HomeTab = HomeTab.entries[binding.homePager.currentItem]
+
+    private fun showAppFeaturesDialogOnFirstRun() {
+        if (pref.getShowFeaturesDialog()) {
+            lifecycleScope.launch {
+                delay(500)
+                if (!isFinishing) {
+                    showAppFeaturesDialog(this@HomeActivity)
+                }
+            }
+            pref.setShowFeaturesDialog(false)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        libraryScanner.startObserving()
+    }
+
+    override fun onStop() {
+        libraryScanner.stopObserving()
+        super.onStop()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleRelocateIntent(intent)
+    }
+
+    private fun handleRelocateIntent(intent: Intent) {
+        val relocateHash = intent.getStringExtra(EXTRA_RELOCATE_HASH) ?: return
+        intent.removeExtra(EXTRA_RELOCATE_HASH)
+        relocateController.handleMissingFile(relocateHash)
     }
 
     override fun onResume() {
         super.onResume()
-        // scanning the storage every time is very expensive
-        if (listFilter != ListFilter.ALL) {
-            initRecordList()
-        }
+        permissionManager.recheck()
+        libraryScanner.refresh()
+        refresh()
     }
 
-    private fun initUi() {
-        ColorUtil.colorize(this, window, supportActionBar)
-        title = getString(R.string.recently_opened)
-        recordAdapter.submitList(records)
-        addRecordSwipeFunctionality()
+    private fun setupSearch() {
+        binding.searchView.setupWithSearchBar(binding.searchBar)
 
-        binding.recordRecyclerView.apply {
-            adapter = recordAdapter
-            layoutManager = LinearLayoutManager(this@HomeActivity)
-        }
+        searchResultsAdapter = LibraryAdapter(coverCache, lifecycleScope, this)
+        searchResultsAdapter.viewMode = HomeViewMode.LIST
+        binding.searchResultsRecyclerView.layoutManager = LinearLayoutManager(this)
+        binding.searchResultsRecyclerView.adapter = searchResultsAdapter
 
-        binding.swipeRecordList.setOnRefreshListener {
-            initRecordList()
-        }
-    }
-
-    private fun filterRecordsList(listFilter: ListFilter, filter: (PdfRecord) -> Boolean) {
-        val title = listFilter.name.formatEnumToTitle()
-        CoroutineScope(Dispatchers.IO).launch {
-            records = findAllRecords()
-                .filter(filter)
-                .sortedByDescending { record -> record.lastOpened }
-
-            Log.d("HomeActivity", "onCreate: PDFs: $records")
-            recordAdapter.submitList(records)
-            withContext(Dispatchers.Main) {
-                postSetFilter(title)
-            }
-        }
-    }
-
-    private fun postSetFilter(newTitle: String) {
-        title = newTitle
-        hideProgressBar()
-    }
-
-    private fun initRecordList() {
-        showProgressBar()
-        when (listFilter) {
-            ListFilter.ALL       -> loadAllFiles()
-            ListFilter.FAVORITE  -> filterRecordsList(ListFilter.FAVORITE)  { it.favorite }
-            ListFilter.TO_READ   -> filterRecordsList(ListFilter.TO_READ)   { it.reading == ReadingStatus.TO_READ }
-            ListFilter.READING   -> filterRecordsList(ListFilter.READING)   { it.reading == ReadingStatus.READING }
-            ListFilter.ON_HOLD   -> filterRecordsList(ListFilter.ON_HOLD)   { it.reading == ReadingStatus.ON_HOLD }
-            ListFilter.COMPLETED -> filterRecordsList(ListFilter.COMPLETED) { it.reading == ReadingStatus.COMPLETED }
-            ListFilter.ABANDONED -> filterRecordsList(ListFilter.ABANDONED) { it.reading == ReadingStatus.ABANDONED }
-            ListFilter.RECENT    -> filterRecordsList(ListFilter.RECENT)    { true }
-        }
-    }
-
-    private suspend fun findAllRecords(): List<PdfRecord> {
-        return withContext(Dispatchers.IO) {
-            databaseManager.findAllRecords()
-                .filter { it.fileName.isNotEmpty() }
-        }
-    }
-
-    private fun addRecordSwipeFunctionality() {
-        ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
-            0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT
-        ) {
-            override fun onMove(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder
-            ): Boolean = false
-
-            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
-                val record = recordAdapter.currentList[viewHolder.adapterPosition] ?: return
-                onPdfRecordSwiped(record)
-            }
-        }).attachToRecyclerView(binding.recordRecyclerView)
-    }
-
-    private fun onPdfRecordSwiped(record: PdfRecord) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.delete_dialog_title))
-            .setMessage(getString(R.string.delete_dialog_message))
-            .setPositiveButton(getString(R.string.delete)) { _, _ ->
-                lifecycleScope.launchWhenStarted {
-                    databaseManager.removeRecord(record)
-                    withContext(Dispatchers.Main) {
-                        initRecordList()
-                    }
-                }
-            }
-            .setNegativeButton(getString(R.string.cancel)) { _, _ ->
-                recordAdapter.notifyItemChanged(recordAdapter.currentList.indexOf(record))
-            }
-            .show()
-
-    }
-
-    private fun showListFilterDialog() {
-        val filters = getListFilterItems()
-        val currentFilterIndex = filters.indexOf(listFilter.name.formatEnumToTitle())
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.filter_list_dialog_title))
-            .setSingleChoiceItems(filters, currentFilterIndex) { dialog, index ->
-                listFilter = ListFilter.valueOf(filters[index].formatTitleToEnum())
-                recordAdapter.submitList(listOf())  // clear
-                pref.setListFilter(listFilter)
-                initRecordList()
-                dialog.dismiss()
-            }
-            .show()
-    }
-
-    private fun getListFilterItems(): Array<String> {
-        return ListFilter.entries.map { it.name.formatEnumToTitle() }.toTypedArray()
-    }
-
-    private fun getReadingItems(): Array<String> {
-        return ReadingStatus.entries.map { it.name.formatEnumToTitle() }.toTypedArray()
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.home_menu, menu)
-        menu.showOptionalIcons()
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.searchOptionInHome -> Snackbar.make(binding.root, "Search", Snackbar.LENGTH_SHORT).show()
-            R.id.openFileOptionInHome -> permissionManager.launchPicker()
-            R.id.listFilterOptionInHome -> showListFilterDialog()
-            else -> return super.onOptionsItemSelected(item)
-        }
-        return true
-    }
-
-    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        // set search functionality
-        val searchView = menu.findItem(R.id.searchOptionInHome).actionView as SearchView
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String) = false
-
-            override fun onQueryTextChange(query: String): Boolean {
-                val filteredList = records.filter { it.fileName.contains(query, true) }
-                recordAdapter.submitList(filteredList)
-                return false
-            }
-        })
-        searchView.setOnCloseListener {
-            recordAdapter.submitList(records)
-            true
-        }
-        return super.onPrepareOptionsMenu(menu)
-    }
-
-    override fun onCardClicked(record: PdfRecord) {
-        Intent(this, MainActivity::class.java).also { mainIntent ->
-            mainIntent.data = record.uri
-            startActivity(mainIntent)
-        }
-    }
-
-    override fun onAboutClicked(record: PdfRecord) {
-        //val aboutView = layoutInflater.inflate(R.layout.record_about_dialog, null) as RecordAboutDialogBinding
-        val aboutView = RecordAboutDialogBinding.inflate(layoutInflater, null, false)
-        val pdfData = FileUtil.getPdfData(pdfiumCore, record.uri, reduceSize = false)
-
-        aboutView.apply {
-            title.text = record.fileName
-            lastOpened.text = getLastOpened(record)
-
-            if (pdfData != null) {
-                pdfData.cover?.let { image.setImageBitmap(it) }
-
-                length.text = pdfData.length.toString()
-                progressBar.max = pdfData.length
-
-                percentage.text = getString(R.string.record_percentage_template)
-                    .format(getPageNumber(record).divideToPercent(pdfData.length))
-            }
-
-            progress.text = getPageNumber(record).toString()
-            progressBar.progress = getPageNumber(record)
-            setFavorite(aboutView, record.favorite)
-
-            favorite.setOnClickListener {
-                val newFavorite = !record.favorite
-                lifecycleScope.launchWhenStarted {
-                    databaseManager.setFavorite(record.hash, newFavorite)
-                    withContext(Dispatchers.Main) {
-                        setFavorite(aboutView, newFavorite)
-                        record.favorite = newFavorite
-                    }
-                }
-                initRecordList()
-            }
-
-            val statusAdapter =  ArrayAdapter(
-                this@HomeActivity,
-                R.layout.support_simple_spinner_dropdown_item,
-                getReadingItems()
-            )
-
-            statusSpinner.adapter = statusAdapter
-            statusSpinner.setSelection(statusAdapter.getPosition(record.reading.name.formatEnumToTitle()))
-            statusSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                    lifecycleScope.launchWhenStarted {
-                        val choice = statusAdapter.getItem(position)?.formatTitleToEnum() ?: return@launchWhenStarted
-                        databaseManager.setReading(record.hash, ReadingStatus.valueOf(choice))
-                        initRecordList()
-                    }
-                }
-                override fun onNothingSelected(parent: AdapterView<*>?) { }
-            }
-        }
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.about_record))
-            .setView(aboutView.root)
-            .show()
-    }
-
-    private fun getPageNumber(record: PdfRecord): Int {
-        if (record.pageNumber == 0) {
-            return 0    // this is a special case to indicate there is no progress
-        }
-        return record.pageNumber + 1
-    }
-
-    private fun setFavorite(aboutView: RecordAboutDialogBinding, newFavorite: Boolean) {
-        if (newFavorite) {
-            aboutView.favoriteIcon.setImageResource(R.drawable.ic_favorite_active)
-            aboutView.favoriteLabel.setTextColor(
-                ContextCompat.getColor(this@HomeActivity, R.color.favorite)
+        binding.searchView.editText.doOnTextChanged { text, _, _, _ ->
+            val query = text?.toString().orEmpty()
+            searchResultsAdapter.submitList(
+                libraryController.searchAll(allItems, libraryScanner.index.value.entries, query)
             )
         }
-        else {
-            aboutView.favoriteIcon.setImageResource(R.drawable.ic_favorite_inactive)
-//            aboutView.favoriteLabel.setTextColor(
-//                ContextCompat.getColor(this@HomeActivity, R.color.onDarkBackground)
-//            )
+    }
+
+    private fun onStorageAccessChanged() {
+        recentTab.onCoversChanged()
+        libraryTab.onCoversChanged()
+        foldersTab.onCoversChanged()
+        searchResultsAdapter.notifyDataSetChanged()
+        libraryScanner.refresh(force = true)
+        refresh()
+    }
+
+    private fun refresh() {
+        lifecycleScope.launch {
+            allItems = libraryController.loadLibrary()
+            val scanIndex = libraryScanner.index.value
+            recentTab.render(allItems)
+            libraryTab.render(allItems)
+            foldersTab.render(allItems, scanIndex.entries, scanIndex.scanning)
         }
     }
 
-    private fun getLastOpened(record: PdfRecord) =
-        if (record.lastOpened == LocalDateTime.parse(PdfRecord.UNSET_DATE)) {
-            "Never"
+    private fun openInReader(uri: Uri, hash: String? = null, incognito: Boolean = false) {
+        Intent(this, MainActivity::class.java).also { intent ->
+            intent.data = uri
+            intent.putExtra(EXTRA_FROM_HOME, true)
+            hash?.let { intent.putExtra(EXTRA_RECORD_HASH, it) }
+            if (incognito) {
+                intent.putExtra(PDF.incognitoKey, true)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+            }
+            startActivity(intent)
         }
-        else {
-            record.lastOpened.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM))
-        }
+    }
 
+    override fun onItemClicked(item: HomeItem) {
+        if (selectionController.active && currentTab() == HomeTab.LIBRARY) {
+            selectionController.toggle(item)
+            return
+        }
+        if (binding.searchView.isShowing) {
+            binding.searchView.hide()
+        }
+        if (isMissingFile(item)) {
+            relocateController.handleMissingFile(item.hash)
+            return
+        }
+        openInReader(item.uri, item.hash.takeUnless { item.isScanOnly })
+    }
+
+    private fun isMissingFile(item: HomeItem): Boolean {
+        if (item.isScanOnly || item.uri.scheme != "file") {
+            return false
+        }
+        val path = item.uri.path ?: return false
+        return !File(path).canRead()
+    }
+
+    override fun onItemLongClicked(item: HomeItem): Boolean {
+        if (binding.searchView.isShowing || currentTab() != HomeTab.LIBRARY) {
+            return false
+        }
+        return selectionController.begin(item)
+    }
+
+    override fun onItemOptionsClicked(item: HomeItem) {
+        recordOptionsDialog.show(item)
+    }
+
+    private fun statusBatch(items: List<HomeItem>) {
+        val labels = ReadingStatus.entries
+            .map { it.name.formatEnumToTitle() }
+            .toTypedArray()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.home_set_status)
+            .setItems(labels) { _, index ->
+                lifecycleScope.launch {
+                    val hashes = items.mapNotNull { recordOptionsDialog.ensureRecordHash(it) }
+                    if (hashes.size < items.size && !historyPolicy.canRecord()) {
+                        Toast.makeText(this@HomeActivity, R.string.history_action_blocked, Toast.LENGTH_SHORT).show()
+                    }
+                    pdfRepository.setReadingBatch(hashes, ReadingStatus.entries[index])
+                    selectionController.finish()
+                    refresh()
+                }
+            }
+            .show()
+    }
+
+    private fun deleteBatch(items: List<HomeItem>) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_dialog_title)
+            .setMessage(R.string.delete_dialog_message)
+            .setPositiveButton(R.string.delete) { _, _ ->
+                lifecycleScope.launch {
+                    historyCleaner.deleteDocuments(items.map { it.hash })
+                    selectionController.finish()
+                    refresh()
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    companion object {
+        const val EXTRA_FROM_HOME = "fromHome"
+        const val EXTRA_RECORD_HASH = "recordHash"
+        const val EXTRA_RELOCATE_HASH = "relocateHash"
+        const val EXTRA_OPEN_ONLINE_DIALOG = "openOnlineDialog"
+    }
 }

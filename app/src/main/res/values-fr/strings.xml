@@ -1,43 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="mj_app_name" translatable="false">MJ PDF</string>
     <string name="what_is_new">
         * Ajout de la prise en charge de l\'arabe, chinois, turc, allemand, espagnol, portugais, hindi, russe.\n\n
@@ -58,18 +19,12 @@
     <string name="save_to_download_failed">Impossible de sauvegarder le fichier dans le répertoire Téléchargements.</string>
     <string name="action_about">À propos</string>
     <string name="intro">Rejouer l\'introduction</string>
-    <string name="email">E-mail (Créateur)</string>
-    <string name="description_open">Gratuit et sans restrictions.\nVous êtes libre de lire, modifier, partager et redistribuer l\'application et son code source.</string>
-    <string name="title_open">ELLE EST À VOUS</string>
-    <string name="description_intro">Un lecteur de PDF rapide, simple et puissant</string>
     <string name="myLicense">Licence</string>
     <string name="privacy">Politique de vie privée</string>
     <string name="appChangelog">Fonctionnalités/Journal des changements</string>
     <string name="done">TERMINÉ</string>
     <string name="results">RÉSULTATS DE RECHERCHE</string>
     <string name="ok">OK</string>
-    <string name="title_permission">Autorisations de stockage</string>
-    <string name="description_permission">L\'application va demander l\'autorisation de stockage pour lire/écrire des documents.</string>
     <string name="libs">Bibliothèques open source</string>
     <string name="code">Code source</string>
     <string name="share">Partager</string>
@@ -109,7 +64,6 @@
     <string name="gitlab" translatable="false">Gitlab</string>
     <string name="exit_fullscreen_title">Quitter le plein écran</string>
     <string name="exit_fullscreen_positive">Ne plus afficher</string>
-    <string name="about_app">MJ PDF est un lecteur de PDF rapide, minimaliste, puissant et totalement libre, par Mudlej.</string>
     <string name="permission_denied">Permission refusée</string>
     <string name="error_load_file_name">Impossible de récupérer le nom du fichier</string>
     <string name="cannot_load_page">\"Impossible de charger la page \"</string>
@@ -131,7 +85,6 @@
     <string name="additional_options">Davantage</string>
     <string name="search">Rechercher</string>
     <string name="search_results">Résultats de la recherche</string>
-    <string name="copied_to_clipboard">Texte copié dans le presse-papier</string>
     <string name="copy_all">Tout copier</string>
     <string name="increase_text_size">Augmenter la taille</string>
     <string name="decrease_text_size">Diminuer la taille</string>
@@ -141,13 +94,9 @@
     <string name="this_is_experimental_message">Cette fonctionnalité de l\'application est toujours en cours de développement et n\'est ni stable ni entièrement correcte.</string>
     <string name="go_back">Revenir en arrière</string>
     <string name="selectable_text">Texte sélectionnable de la page</string>
-    <string name="show_copy_dialog_summary">Afficher une fenêtre surgissante contenant le texte extrait de la page lors d\'un appui prolongé.</string>
-    <string name="show_copy_dialog_title">Afficher une fenêtre de copie de texte</string>
     <string name="copy_page_text">Copier le texte de la page</string>
     <string name="turn_page_by_volume_buttons_title">Tourner la page par les boutons de volume</string>
     <string name="turn_page_by_volume_buttons_summary">Aller à la page suivante ou précédente en utilisant les boutons physiques de volume</string>
-    <string name="dont_pop_up">Ne pas surgir!</string>
-    <string name="text_mode">Mode texte</string>
     <string name="go_to_page">Aller à la page</string>
     <string name="no_input">Pas de saisie!</string>
     <string name="go_to">Aller à</string>
@@ -182,21 +131,14 @@
     <string name="page_out_of_bound" tools:ignore="PluralsCandidate">La page #%d n\'existe pas dans ce PDF.</string>
     <string name="press_back_again">Appuyez à nouveau sur Retour pour quitter</string>
     <string name="dracula_theme">Thème de Dracula</string>
-    <string name="non_clickable_pdf_icon">Icône de PDF non-cliquable</string>
-    <string name="recently_opened">Ouverts récemment</string>
     <string name="delete">Effacer</string>
     <string name="delete_dialog_title">Êtes-vous certain?</string>
     <string name="delete_dialog_message">Effacer l\'enregistrement sauvegardé va provoquer l\'oubli par l\'application de tout ce qu\'elle sait du PDF.</string>
     <string name="list_mode">Mode liste</string>
-    <string name="filter_list_dialog_title">Filtrer les fichiers</string>
     <string name="status">État</string>
-    <string name="favorite">Favori</string>
     <string name="favorite_icon">Icône favorite</string>
     <string name="last_opened_key">Dernière ouverture:</string>
     <string name="pdf_cover_image">Image de couverture du PDF</string>
-    <string name="all_files">Tous les fichiers</string>
-    <string name="about_record">À propos des enregistrements</string>
-    <string name="record_percentage_template">(%d%%)</string>
     <string name="pages">pages</string>
     <string name="exit">Sortir</string>
     <string name="rotate">Pivoter</string>

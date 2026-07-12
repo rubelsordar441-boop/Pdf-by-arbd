@@ -1,43 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-~ MJ PDF
-~ Copyright (C) 2023 Mudlej
-~
-~ This program is free software: you can redistribute it and/or modify
-~ it under the terms of the GNU General Public License as published by
-~ the Free Software Foundation, either version 3 of the License, or
-~ (at your option) any later version.
-~ This program is distributed in the hope that it will be useful,
-~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~ GNU General Public License for more details.
-~ You should have received a copy of the GNU General Public License
-~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-~
-~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~ This code was previously licensed under
-~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~
-~ MIT License
-~ Copyright (c) 2018 Gokul Swaminathan
-~ Copyright (c) 2023 Mudlej
-~
-~ Permission is hereby granted, free of charge, to any person obtaining a copy
-~ of this software and associated documentation files (the "Software"), to deal
-~ in the Software without restriction, including without limitation the rights
-~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-~ copies of the Software, and to permit persons to whom the Software is
-~ furnished to do so, subject to the following conditions:
-~ The above copyright notice and this permission notice shall be included in all
-~ copies or substantial portions of the Software.
-~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-~ SOFTWARE.
--->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="what_is_new">
         * Добавлена поддержка арабского, китайского, турецкого, немецкого, испанского, португальского, хинди, русского языков.\n\n
@@ -58,10 +19,6 @@
     <string name="save_to_download_failed">Не удалось сохранить файл в папку «Загрузки».</string>
     <string name="action_about">О приложении</string>
     <string name="intro">Повторно показать вступление</string>
-    <string name="email">Электронная почта (Создатель)</string>
-    <string name="description_open">Бесплатно и без ограничений.\nВы можете свободно читать, редактировать, делиться и распространять приложение и его исходный код.</string>
-    <string name="title_open">ЭТО ТВОЕ</string>
-    <string name="description_intro">Быстрый, простой и мощный PDF-ридер</string>
     <string name="myLicense">Лицензия</string>
     <string name="privacy">Политика конфиденциальности</string>
 
@@ -69,8 +26,6 @@
     <string name="done">ГОТОВО</string>
     <string name="results">РЕЗУЛЬТАТЫ ПОИСКА</string>
     <string name="ok">ОК</string>
-    <string name="title_permission">Разрешения на хранение данных</string>
-    <string name="description_permission">Приложение запросит разрешение на доступ к хранилищу для чтения/записи документов.</string>
 
     <string name="libs">Библиотеки с открытым исходным кодом</string>
     <string name="code">Исходный код</string>
@@ -114,7 +69,6 @@
 
     <string name="exit_fullscreen_title">Для выхода из полноэкранного режима</string>
     <string name="exit_fullscreen_positive">Больше не показывать</string>
-    <string name="about_app">MJ PDF — это быстрый, минималистичный, мощный и полностью бесплатный просмотрщик PDF, созданный Mudlej.</string>
     <string name="permission_denied">Доступ запрещен</string>
     <string name="error_load_file_name">Не удалось получить имя файла</string>
     <string name="cannot_load_page">"Не удается загрузить страницу "</string>
@@ -136,7 +90,6 @@
     <string name="additional_options">Дополнительно</string>
     <string name="search">Поиск</string>
     <string name="search_results">Результаты поиска</string>
-    <string name="copied_to_clipboard">Текст скопирован в буфер обмена</string>
     <string name="copy_all">Копировать все</string>
     <string name="increase_text_size">Увеличить размер</string>
     <string name="decrease_text_size">Уменьшить размер</string>
@@ -147,13 +100,9 @@
     <string name="this_is_experimental_message">Эта функция приложения все еще находится в разработке и не является стабильной или полностью корректной.</string>
     <string name="go_back">Вернуться назад</string>
     <string name="selectable_text">Выбираемый текст страницы</string>
-    <string name="show_copy_dialog_summary">Показать всплывающее окно с извлеченным текстом страницы при удержании.</string>
-    <string name="show_copy_dialog_title">Показать диалог копирования текста</string>
     <string name="copy_page_text">Копировать текст страницы</string>
     <string name="turn_page_by_volume_buttons_title">Листать страницы кнопками громкости</string>
     <string name="turn_page_by_volume_buttons_summary">Перелистывайте на следующую или предыдущую страницу с помощью физических кнопок громкости</string>
-    <string name="dont_pop_up">Не всплывать!</string>
-    <string name="text_mode">Текстовый режим</string>
     <string name="go_to_page">Перейти на страницу</string>
     <string name="no_input">Нет ввода!</string>
     <string name="go_to">Перейти</string>
@@ -189,22 +138,15 @@
     <string name="page_out_of_bound" tools:ignore="PluralsCandidate">Страница №%d не существует в этом PDF.</string>
     <string name="press_back_again">Нажмите назад еще раз, чтобы выйти</string>
     <string name="dracula_theme">Тема Дракула</string>
-    <string name="non_clickable_pdf_icon">Некликабельный значок PDF</string>
-    <string name="recently_opened">Недавно открытые</string>
     <string name="delete">Удалить</string>
     <string name="delete_dialog_title">Вы уверены?</string>
     <string name="delete_dialog_message">Удаление записи сохранения заставит приложение забыть все, что оно знает о PDF.</string>
     <string name="list_mode">Режим списка</string>
-    <string name="filter_list_dialog_title">Фильтровать файлы</string>
     <string name="status">Статус</string>
-    <string name="favorite">Избранное</string>
 
     <string name="favorite_icon">иконка избранного</string>
     <string name="last_opened_key">Последний раз открыто:</string>
     <string name="pdf_cover_image">Обложка PDF</string>
-    <string name="all_files">Все файлы</string>
-    <string name="about_record">О записи</string>
-    <string name="record_percentage_template">(%d%%)</string>
     <string name="pages">страницы</string>
     <string name="exit">Выход</string>
     <string name="rotate">Поворот</string>
@@ -245,6 +187,138 @@
     <string name="reload_pdf">Перезагрузить PDF</string>
     <string name="text_extraction">Текстовое извлечение</string>
     <string name="search_in_page">Поиск в странице</string>
-
+    <string name="actions">Действия</string>
+    <string name="add_signature">Добавить подпись</string>
+    <string name="advanced_summary">Ограничения рендеринга и технические параметры читалки</string>
+    <string name="always_hide_margins">Всегда скрывать поля страницы</string>
+    <string name="always_hide_margins_summary">Автоматически скрывать пустые поля страницы при открытии PDF. Анализ полей выполняется один раз для каждого PDF при первом использовании.</string>
+    <string name="analyzing_margins_progress">Анализ полей… %1$d/%2$d</string>
+    <string name="anti_aliasing_summary">Сглаживать края текста и страницы при рендеринге. Обычно улучшает внешний вид с небольшой потерей производительности.</string>
+    <string name="back_to_page">Вернуться к странице %1$d</string>
+    <string name="back_to_pdf">Вернуться к PDF</string>
+    <string name="back_to_table_of_contents">Вернуться к оглавлению</string>
+    <string name="black">Чёрный</string>
+    <string name="choose">Выбрать</string>
+    <string name="collapse_all">Свернуть всё</string>
+    <string name="copy">Копировать</string>
+    <string name="crop_margins">Скрыть поля</string>
+    <string name="customize_controls">Настроить элементы управления</string>
+    <string name="customize_controls_summary">Панель инструментов, ярлыки, кнопки полноэкранного режима и информацию в полноэкранном режиме</string>
+    <string name="dark">Тёмный</string>
+    <string name="default_text_mode">Открывать в текстовом режиме по умолчанию</string>
+    <string name="default_text_mode_summary">Сразу переключаться в текстовый режим после открытия PDF.</string>
+    <string name="detect_existing_highlights_summary">Выделение текста, точно совпадающего с подсветкой, показывает её действия вместо создания новой.</string>
+    <string name="detect_existing_highlights_title">Обнаруживать существующие подсветки</string>
+    <string name="discard">Отменить</string>
+    <string name="dracula">Дракула</string>
+    <string name="drag_to_reorder">Перетащите для изменения порядка</string>
+    <string name="expand_all">Развернуть всё</string>
+    <string name="font_embedded">встроенный</string>
+    <string name="font_not_embedded">не встроенный</string>
+    <string name="form_field">Поле формы</string>
+    <string name="form_field_update_failed">Не удалось обновить поле формы</string>
+    <string name="fullscreen_buttons">Действия в полноэкранном режиме</string>
+    <string name="fullscreen_buttons_summary">Выберите, какие действия отображаются в полноэкранном режиме.</string>
+    <string name="fullscreen_page_info">Страница %1$d / %2$d · %3$d%%</string>
+    <string name="fullscreen_page_number_info">Страница %1$d / %2$d</string>
+    <string name="fullscreen_percentage_info">%1$d%%</string>
+    <string name="highlight_blue">Синяя подсветка</string>
+    <string name="highlight_failed">Не удалось добавить подсветку</string>
+    <string name="highlight_green">Зелёная подсветка</string>
+    <string name="highlight_orange">Оранжевая подсветка</string>
+    <string name="highlight_pink_red">Розово-красная подсветка</string>
+    <string name="highlight_save_failed">Не удалось сохранить подсветки. Выберите место сохранения и попробуйте снова.</string>
+    <string name="highlight_update_failed">Не удалось обновить подсветку</string>
+    <string name="highlight_yellow">Жёлтая подсветка</string>
+    <string name="highlights_saved">Подсветки сохранены</string>
+    <string name="horizontal_lock_action">Горизонтальная блокировка</string>
+    <string name="horizontal_scrolling_summary">Навигация по страницам горизонтально вместо вертикально. MJ PDF попытается автоматически определить правильное направление чтения. Вы можете переопределить его для каждого PDF из Меню &gt; Направление чтения после включения горизонтальной прокрутки.</string>
+    <string name="http_online_pdf_warning">HTTP-ссылки не зашифрованы. Другие люди в сети могут видеть или изменять файл. Нажмите «Всё равно продолжить», чтобы открыть его.</string>
+    <string name="inline_text_selection_summary">Включите выделение и копирование текста прямо из просмотра страницы PDF.</string>
+    <string name="inline_text_selection_title">Включить выделение текста на страницах PDF</string>
+    <string name="invalid_online_pdf_link">Введите действительную HTTP- или HTTPS-ссылку.</string>
+    <string name="keep_screen_on_summary">Предотвратить переход экрана в спящий режим во время чтения.</string>
+    <string name="light">Светлый</string>
+    <string name="max_zoom">Максимальное увеличение</string>
+    <string name="max_zoom_summary">Установите максимально допустимый уровень увеличения в просмотрщике PDF.</string>
+    <string name="none">Нет</string>
+    <string name="online_pdf_link">Ссылка на онлайн-PDF</string>
+    <string name="open_online_pdf">Открыть онлайн-PDF</string>
+    <string name="page_x_of_y">Страница %1$d из %2$d</string>
+    <string name="part_size">Размер тайла рендеринга</string>
+    <string name="part_size_summary">Настройте размер тайлов рендеринга страниц. Меньшие значения могут уменьшить использование памяти. Большие значения могут рендерить быстрее.</string>
+    <string name="pdf_fonts">Шрифты</string>
+    <string name="pdf_page_size">Размер страницы</string>
+    <string name="pdf_page_size_mixed">Смешанный</string>
+    <string name="pdf_theme_follows_system">Тема страниц PDF установлена на «Система». Выберите «Светлая» или «Тёмная» в Настройках, чтобы использовать ручное переключение темы.</string>
+    <string name="primary_button_action">Основная кнопка панели инструментов</string>
+    <string name="quality_summary">Рендерить страницы с более высокой цветопередачей, используя ARGB_8888 вместо RGB_565. Может быть медленнее и использовать больше памяти.</string>
+    <string name="reading_direction">Направление чтения</string>
+    <string name="reading_direction_auto_ltr">Автоматически (слева направо)</string>
+    <string name="reading_direction_auto_rtl">Автоматически (справа налево)</string>
+    <string name="reading_direction_ltr">Слева направо</string>
+    <string name="reading_direction_message">Горизонтальная прокрутка должна быть включена, чтобы использовать направление чтения.</string>
+    <string name="reading_direction_rtl">Справа налево</string>
+    <string name="restore_unsaved_highlights_message">MJ PDF нашёл несохранённую копию восстановления подсветок для этого документа. Восстановить её или отменить и открыть оригинальный файл?</string>
+    <string name="restore_unsaved_highlights_title">Восстановить несохранённые подсветки?</string>
+    <string name="save_as_new_copy">Сохранить как новую копию</string>
+    <string name="save_highlights">Сохранить подсветки</string>
+    <string name="saved_copy_found">Найдена сохранённая копия</string>
+    <string name="saved_copy_found_message">Этот документ соответствует PDF, который вы сохранили ранее. Обновите эту сохранённую копию в следующий раз или сохраните как новую копию?</string>
+    <string name="search_ignore_accents_summary">Сопоставлять буквы независимо от акцентов и диакритических знаков (é = e, č = c, ž = z).</string>
+    <string name="search_ignore_accents_title">Игнорировать диакритические знаки и акценты букв в поиске (например, é, č, ž)</string>
+    <string name="search_web">Поиск в интернете</string>
+    <string name="secondary_button_action">Вторичная кнопка панели инструментов</string>
+    <string name="selected_text">Выделенный текст</string>
+    <string name="sepia">Сепия</string>
+    <string name="settings_appearance">Внешний вид</string>
+    <string name="settings_appearance_summary">Тема, рендеринг, интервалы и поля</string>
+    <string name="settings_current_value">Текущее: %1$d</string>
+    <string name="settings_reading">Чтение</string>
+    <string name="settings_reading_summary">Прокрутка, жесты, перемещение страниц и поведение экрана</string>
+    <string name="settings_search_hint">Поиск настроек</string>
+    <string name="settings_search_no_results">Нет соответствующих настроек</string>
+    <string name="settings_text">Текст</string>
+    <string name="settings_text_summary">Текстовый режим, выделение текста и поведение копирования</string>
+    <string name="shortcut_bar_buttons">Действия панели ярлыков</string>
+    <string name="shortcut_bar_buttons_summary">Выберите, какие действия отображаются на панели ярлыков.</string>
+    <string name="show_margins">Показать поля</string>
+    <string name="show_scroll_handle_page_count_summary">Показывать ползунок прокрутки как текущая страница/всего страниц вместо только текущей страницы.</string>
+    <string name="show_scroll_handle_page_count_title">Показывать количество страниц в ползунке прокрутки</string>
+    <string name="signature_clear">Очистить</string>
+    <string name="signature_color_black">Чёрные чернила</string>
+    <string name="signature_color_blue">Синие чернила</string>
+    <string name="signature_color_green">Зелёные чернила</string>
+    <string name="signature_color_red">Красные чернила</string>
+    <string name="signature_commit_failed">Не удалось добавить подпись</string>
+    <string name="signature_dialog_title">Нарисуйте свою подпись</string>
+    <string name="signature_pending_hint">Перетащите для позиционирования, затем нажмите «Сохранить» для применения</string>
+    <string name="signature_place">Разместить</string>
+    <string name="system">Система</string>
+    <string name="text_mode">Текстовый режим</string>
+    <string name="text_mode_appearance">Настройки читалки</string>
+    <string name="text_mode_failed_page">Не удалось извлечь текст с этой страницы.</string>
+    <string name="text_mode_font">Шрифт</string>
+    <string name="text_mode_font_mono">Моно</string>
+    <string name="text_mode_font_sans">Sans</string>
+    <string name="text_mode_font_serif">Serif</string>
+    <string name="text_mode_line_spacing">Межстрочный интервал</string>
+    <string name="text_mode_loading_page">Загрузка страницы…</string>
+    <string name="text_mode_margins">Поля</string>
+    <string name="text_mode_next_short">Далее</string>
+    <string name="text_mode_no_text">На этой странице нет извлекаемого текста.</string>
+    <string name="text_mode_page_counter">%1$d/%2$d</string>
+    <string name="text_mode_page_label">Страница %1$d</string>
+    <string name="text_mode_pdf_short">PDF</string>
+    <string name="text_mode_previous_short">Назад</string>
+    <string name="text_mode_readable_line_length">Длина читаемой строки</string>
+    <string name="text_mode_retry">Повторить</string>
+    <string name="text_mode_settings_short">Настройки</string>
+    <string name="text_mode_table_short">Оглавление</string>
+    <string name="text_mode_theme">Тема</string>
+    <string name="text_size">Размер текста</string>
+    <string name="unsaved_highlights">Не сохранено</string>
+    <string name="unsaved_highlights_prompt">Сохранить подсветки перед выходом из этого документа?</string>
+    <string name="update_existing_file">Обновить существующий файл</string>
 
 </resources>

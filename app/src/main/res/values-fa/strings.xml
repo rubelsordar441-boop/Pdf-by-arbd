@@ -1,43 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
- <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="mj_app_name" translatable="false">MJ PDF</string>
     <string name="what_is_new">
         * افزودن پشتیبانی برای عربی، چینی، ترکی، آلمانی، اسپانیایی، پرتغالی، هندی، روسی.\n\n
@@ -58,18 +19,12 @@
     <string name="save_to_download_failed">ذخیره پرونده در پوشه دریافت ناموفق بود.</string>
     <string name="action_about">درباره</string>
     <string name="intro">اجرای مقدماتی</string>
-    <string name="email">رایانامه (سازنده)</string>
-    <string name="description_open">رایگان و بدون محدودیت.\nشما می‌توانید آزادانه بخوانید، ویرایش کنید، هم‌رسانی کنید و نرم‌افزار و سورس کد آن را مجدداً توزیع کنید.</string>
-    <string name="title_open">این مال شماست</string>
-    <string name="description_intro">یک خواننده سریع، ساده و قدرتمند PDF</string>
     <string name="myLicense">مجوز</string>
     <string name="privacy">سیاست حریم خصوصی</string>
     <string name="appChangelog">ویژگی‌ها / تغییرات</string>
     <string name="done">انجام شد</string>
     <string name="results">یافته‌های جستجو</string>
     <string name="ok">تایید</string>
-    <string name="title_permission">مجوزهای فضای ذخیره‌سازی</string>
-    <string name="description_permission">برنامه برای خواندن/نوشتن سندها از شما مجوز فضای ذخیره‌سازی درخواست می‌کند.</string>
     <string name="libs">کتابخانه‌های متن باز</string>
     <string name="code">سورس کد</string>
     <string name="share">هم‌رسانی</string>
@@ -109,7 +64,6 @@
     <string name="gitlab" translatable="false">Gitlab</string>
     <string name="exit_fullscreen_title">خروج از حالت تمام‌صفحه</string>
     <string name="exit_fullscreen_positive">دیگر نشان نده</string>
-    <string name="about_app">MJ PDF یک نمایشگر PDF سریع، ساده، قدرتمند و کاملاً آزاد است که توسط Mudlej ساخته شده.</string>
     <string name="permission_denied">مجوز رد شد</string>
     <string name="error_load_file_name">ناتوان در واکشی نام پرونده</string>
     <string name="cannot_load_page">"ناتوان در بارگذاری صفحه"</string>
@@ -131,7 +85,6 @@
     <string name="additional_options">بیشتر</string>
     <string name="search">جستجو</string>
     <string name="search_results">نتایج جستجو</string>
-    <string name="copied_to_clipboard">متن رونویسی شد</string>
     <string name="copy_all">رونویسی همه</string>
     <string name="increase_text_size">افزایش اندازه متن</string>
     <string name="decrease_text_size">کاهش اندازه متن</string>
@@ -141,13 +94,9 @@
     <string name="this_is_experimental_message">این ویژگی برنامه هنوز در حال توسعه است و ممکن است پایدار یا کاملاً درست نباشد.</string>
     <string name="go_back">بازگشت</string>
     <string name="selectable_text">متن قابل انتخاب صفحه</string>
-    <string name="show_copy_dialog_summary">هنگام فشار دادن و نگه داشتن، یک پنجره که شامل متن استخراج‌شده از صفحه است نمایش داده شود.</string>
-    <string name="show_copy_dialog_title">نمایش پنجره رونویسی متن</string>
     <string name="copy_page_text">رونویسی متن صفحه</string>
     <string name="turn_page_by_volume_buttons_title">جابه‌جایی صفحه با دکمه‌های صدا</string>
     <string name="turn_page_by_volume_buttons_summary">با دکمه‌های فیزیکی صدا به صفحه پسین یا پیشین بروید.</string>
-    <string name="dont_pop_up">روی صفحه نیاید!</string>
-    <string name="text_mode">حالت متن</string>
     <string name="go_to_page">برو به صفحه</string>
     <string name="no_input">بدون ورودی!</string>
     <string name="go_to">برو به</string>
@@ -182,21 +131,14 @@
     <string name="page_out_of_bound" tools:ignore="PluralsCandidate">صفحه #%d در این PDF وجود ندارد.</string>
     <string name="press_back_again">برای خروج، دوباره دکمه بازگشت را فشار دهید</string>
     <string name="dracula_theme">پوسته دراکولا</string>
-    <string name="non_clickable_pdf_icon">نماد PDF غیرقابل کلیک</string>
-    <string name="recently_opened">اخیراً باز شده</string>
     <string name="delete">حذف</string>
     <string name="delete_dialog_title">آیا مطمئن هستید؟</string>
     <string name="delete_dialog_message">حذف رکورد ذخیره‌شده باعث می‌شود برنامه همه داده‌هایی را که درباره PDF دارد فراموش کند.</string>
     <string name="list_mode">حالت فهرست</string>
-    <string name="filter_list_dialog_title">پالایش پرونده‌ها</string>
     <string name="status">وضعیت</string>
-    <string name="favorite">دلخواه</string>
     <string name="favorite_icon">نماد دلخواه</string>
     <string name="last_opened_key">آخرین باز شده:</string>
     <string name="pdf_cover_image">تصویر جلد PDF</string>
-    <string name="all_files">همه پرونده‌ها</string>
-    <string name="about_record">درباره رکورد</string>
-    <string name="record_percentage_template">(%d%%)</string>
     <string name="pages">صفحات</string>
     <string name="exit">خروج</string>
     <string name="rotate">چرخش</string>

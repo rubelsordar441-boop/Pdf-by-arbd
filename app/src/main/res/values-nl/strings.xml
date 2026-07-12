@@ -1,43 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!--
-    ~ MJ PDF
-    ~ Copyright (C) 2023 Mudlej
-    ~
-    ~ This program is free software: you can redistribute it and/or modify
-    ~ it under the terms of the GNU General Public License as published by
-    ~ the Free Software Foundation, either version 3 of the License, or
-    ~ (at your option) any later version.
-    ~ This program is distributed in the hope that it will be useful,
-    ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    ~ GNU General Public License for more details.
-    ~ You should have received a copy of the GNU General Public License
-    ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    ~
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~ This code was previously licensed under
-    ~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ~
-    ~ MIT License
-    ~ Copyright (c) 2018 Gokul Swaminathan
-    ~ Copyright (c) 2023 Mudlej
-    ~
-    ~ Permission is hereby granted, free of charge, to any person obtaining a copy
-    ~ of this software and associated documentation files (the "Software"), to deal
-    ~ in the Software without restriction, including without limitation the rights
-    ~ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    ~ copies of the Software, and to permit persons to whom the Software is
-    ~ furnished to do so, subject to the following conditions:
-    ~ The above copyright notice and this permission notice shall be included in all
-    ~ copies or substantial portions of the Software.
-    ~ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    ~ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    ~ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    ~ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    ~ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    ~ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    ~ SOFTWARE.
--->
     <string name="mj_app_name" translatable="false">MJ PDF</string>
     <string name="what_is_new">
         * Ondersteuning toegevoegd voor Arabisch, Chinees, Turks, Duits, Spaans, Portugees, Hindi, Russisch.\n\n
@@ -58,10 +19,6 @@
     <string name="save_to_download_failed">Kan bestand niet opslaan in map Download.</string>
     <string name="action_about">Over</string>
     <string name="intro">Intro opnieuw afspelen</string>
-    <string name="email">E-mail (Maker)</string>
-    <string name="description_open">Gratis en vrij van beperkingen.\nJe bent vrij om de app en de broncode te lezen, bewerken, delen en herverdelen.</string>
-    <string name="title_open">HET IS VAN JOU</string>
-    <string name="description_intro">Een snelle, eenvoudige en krachtige PDF-lezer</string>
     <string name="myLicense">Licentie</string>
     <string name="privacy">Privacybeleid</string>
 
@@ -69,8 +26,6 @@
     <string name="done">KLAAR</string>
     <string name="results">ZOEKRESULTATEN</string>
     <string name="ok">OK</string>
-    <string name="title_permission">Toestemming voor opslag</string>
-    <string name="description_permission">De app vraagt toestemming voor opslag om documenten te kunnen lezen/schrijven.</string>
 
     <string name="libs">Open Source-bibliotheken</string>
     <string name="code">Broncode</string>
@@ -115,7 +70,6 @@
     <string name="gitlab" translatable="false">Gitlab</string>
     <string name="exit_fullscreen_title">Om Volledig scherm af te sluiten</string>
     <string name="exit_fullscreen_positive">Niet meer laten zien</string>
-    <string name="about_app">MJ PDF is een snelle, minimalistische, krachtige en volledig vrije PDF-viewer gemaakt door Mudlej.</string>
     <string name="permission_denied">Toestemming geweigerd</string>
     <string name="error_load_file_name">Kan bestandsnaam niet ophalen</string>
     <string name="cannot_load_page">\"Kan pagina niet laden \"</string>
@@ -138,7 +92,6 @@
     <string name="additional_options">Meer</string>
     <string name="search">Zoeken</string>
     <string name="search_results">Zoekresultaten</string>
-    <string name="copied_to_clipboard">Tekst gekopieerd naar klembord</string>
     <string name="copy_all">Alles kopiëren</string>
     <string name="increase_text_size">Vergroten</string>
     <string name="decrease_text_size">Verkleinen</string>
@@ -148,13 +101,9 @@
     <string name="this_is_experimental_message">Deze functie van de app is nog in ontwikkeling en is niet stabiel of volledig correct.</string>
     <string name="go_back">Ga terug</string>
     <string name="selectable_text">Selecteerbare tekst van pagina</string>
-    <string name="show_copy_dialog_summary">Toon bij het indrukken en vasthouden een pop-up met de geëxtraheerde tekst van de pagina.</string>
-    <string name="show_copy_dialog_title">Dialoogvenster Tekst kopiëren weergeven</string>
     <string name="copy_page_text">Paginatekst kopiëren</string>
     <string name="turn_page_by_volume_buttons_title">Bladzijde omslaan met volumeknoppen</string>
     <string name="turn_page_by_volume_buttons_summary">Ga naar de volgende of vorige pagina met de volumeknoppen</string>
-    <string name="dont_pop_up">Geen pop-up!</string>
-    <string name="text_mode">Tekstmodus</string>
     <string name="go_to_page">Ga naar pagina</string>
     <string name="no_input">Geen invoer!</string>
     <string name="go_to">Ga naar</string>
@@ -189,21 +138,14 @@
     <string name="page_out_of_bound" tools:ignore="PluralsCandidate">Pagina #%d bestaat niet in deze PDF.</string>
     <string name="press_back_again">Druk nogmaals terug om te verlaten</string>
     <string name="dracula_theme">Dracula-thema</string>
-    <string name="non_clickable_pdf_icon">niet-klikbaar PDF-pictogram</string>
-    <string name="recently_opened">Onlangs geopend</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_dialog_title">Zeker weten?</string>
     <string name="delete_dialog_message">Als je het opslagrecord verwijdert, vergeet de app alles wat hij over de PDF weet.</string>
     <string name="list_mode">Lijst-modus</string>
-    <string name="filter_list_dialog_title">Bestanden filteren</string>
     <string name="status">Status</string>
-    <string name="favorite">Favoriet</string>
     <string name="favorite_icon">favoriet-pictogram</string>
     <string name="last_opened_key">Laatst geopend:</string>
     <string name="pdf_cover_image">PDF-omslagafbeelding</string>
-    <string name="all_files">Alle bestanden</string>
-    <string name="about_record">Over item</string>
-    <string name="record_percentage_template">(%d%%)</string>
     <string name="pages">pagina\'s</string>
     <string name="exit">Afsluiten</string>
     <string name="rotate">Draaien</string>
